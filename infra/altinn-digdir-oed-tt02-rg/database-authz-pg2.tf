@@ -17,7 +17,7 @@ resource "azurerm_postgresql_flexible_server" "psql2" {
   backup_retention_days             = 7
   location                          = var.alt_location
   name                              = "oed-${var.environment}-authz-pg2"
-  public_network_access_enabled     = true
+  public_network_access_enabled     = false
   resource_group_name               = azurerm_resource_group.rg.name
   sku_name                          = "B_Standard_B4ms"
   version                           = "16"
