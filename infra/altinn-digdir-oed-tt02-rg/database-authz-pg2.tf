@@ -44,15 +44,6 @@ resource "azurerm_postgresql_flexible_server_database" "oedauthz2" {
   charset   = "utf8"
 }
 
-resource "azurerm_postgresql_flexible_server_firewall_rule" "authz2_whitelist" {
-  for_each = local.authz_pg_whitelist_map
-
-  name             = each.key
-  server_id        = azurerm_postgresql_flexible_server.psql2.id
-  start_ip_address = each.value.start_ip
-  end_ip_address   = each.value.end_ip
-}
-
 # Written in the same apply as the server's password, which is ephemeral and not stored anywhere else.
 # The apps switch to this secret in a later change; until then nothing reads it.
 resource "azurerm_key_vault_secret" "psql2_connect" {
