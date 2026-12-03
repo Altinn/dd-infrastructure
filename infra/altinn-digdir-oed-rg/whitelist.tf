@@ -1,8 +1,8 @@
 locals {
   # The apps reach both databases through their private endpoints, so the firewall rules only cover clients
-  # outside the VNet: developers, and the oed Studio app in Altinn's cluster (dd database only).
-  dd_pg_whitelist_map    = { for rule in var.static_whitelist : rule.name => rule }
-  authz_pg_whitelist_map = { for rule in var.static_whitelist : rule.name => rule if !rule.dd_only }
+  # outside the VNet: developers, and the oed Studio app in Altinn's cluster. They apply to the dd database only;
+  # the authz database has public access turned off.
+  dd_pg_whitelist_map = { for rule in var.static_whitelist : rule.name => rule }
 
   # eks. ["10.0.0.1","10.0.0.1",.....]
   whitelist_array = flatten([

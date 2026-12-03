@@ -114,10 +114,12 @@ resource "azurerm_postgresql_flexible_server" "psql" {
   backup_retention_days             = 35
   location                          = azurerm_resource_group.rg.location
   name                              = "oed-authz-pg"
-  public_network_access_enabled     = true
-  resource_group_name               = azurerm_resource_group.rg.name
-  sku_name                          = "GP_Standard_D2s_v3"
-  version                           = "16"
+  # Only reachable through its private endpoint (private-endpoints.tf). Azure refuses firewall rule operations on a
+  # server without public access, so no firewall rule resources may point at it.
+  public_network_access_enabled = false
+  resource_group_name           = azurerm_resource_group.rg.name
+  sku_name                      = "GP_Standard_D2s_v3"
+  version                       = "16"
 
   authentication {
     active_directory_auth_enabled = true
@@ -137,15 +139,6 @@ resource "azurerm_postgresql_flexible_server_database" "oedauthz" {
   server_id = azurerm_postgresql_flexible_server.psql.id
   collation = "en_US.utf8"
   charset   = "utf8"
-}
-
-resource "azurerm_postgresql_flexible_server_firewall_rule" "authz_whitelist" {
-  for_each = local.authz_pg_whitelist_map
-
-  name             = each.key
-  server_id        = azurerm_postgresql_flexible_server.psql.id
-  start_ip_address = each.value.start_ip
-  end_ip_address   = each.value.end_ip
 }
 
 resource "azurerm_key_vault_secret" "psql_connect" {
