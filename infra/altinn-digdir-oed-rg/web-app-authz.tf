@@ -6,6 +6,9 @@ resource "azurerm_linux_web_app" "authz_linux" {
   depends_on            = [azurerm_service_plan.authz_linux]
   https_only            = true
 
+  # In the VNet, so it reaches Postgres over the private endpoints and the internet through the NAT gateway.
+  virtual_network_subnet_id = azurerm_subnet.app["authz"].id
+
    app_settings = {
     APPINSIGHTS_INSTRUMENTATIONKEY                                 = azurerm_application_insights.authz_ai.instrumentation_key
     APPINSIGHTS_PROFILERFEATURE_VERSION                            = "1.0.0"
@@ -58,6 +61,7 @@ resource "azurerm_linux_web_app" "authz_linux" {
     health_check_path                 = "/health"
     http2_enabled                     = true
     ip_restriction_default_action     = "Deny"
+    vnet_route_all_enabled            = true
 
     application_stack {
       dotnet_version = "11.0"
