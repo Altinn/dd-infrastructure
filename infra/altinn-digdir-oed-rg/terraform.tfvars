@@ -21,24 +21,11 @@ static_whitelist = [
     end_ip   = "78.41.45.0"
   },
   {
+    # Altinn's cluster, where the oed Studio app runs. It only uses the dd database.
     name     = "aks"
     start_ip = "20.100.24.184"
     end_ip   = "20.100.24.185"
-  },
-  {
-    name     = "A3Auth1"
-    start_ip = "51.13.20.210"
-    end_ip   = "51.13.20.210"
-  },
-  {
-    name     = "A3Auth2"
-    start_ip = "51.13.20.208"
-    end_ip   = "51.13.20.208"
-  },
-  {
-    name     = "A3-Eventystem"
-    start_ip = "20.100.46.139"
-    end_ip   = "20.100.46.139"
+    dd_only  = true
   }
 ]
 fd_sku_name         = "Premium_AzureFrontDoor"
