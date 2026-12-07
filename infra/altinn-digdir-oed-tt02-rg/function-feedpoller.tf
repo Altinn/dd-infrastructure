@@ -7,22 +7,15 @@ resource "azurerm_windows_function_app" "feedpoller" {
     ]
   }
   app_settings = {
-    "AzureWebJobs.FeedPoller.Disabled"           = "0"
-    "AzureWebJobs.FregFeedPoller.Disabled"       = "0"
-    "DaSettings:ProxyHostEndpointMatch"          = "domstol.no$|brreg.no$|pipedream.net$"
-    "MaskinportenSettings:ClientId"              = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=OedEventsConfig--MaskinportenSettings--ClientId)"
-    "MaskinportenSettings:EncodedJwk"            = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=OedEventsConfig--MaskinportenSettings--EncodedJwk)"
-    "MaskinportenSettings:Environment"           = "${var.environment}"
-    "MaskinportenSettings:DaResource"            = "https://${var.domstol_fqdn}/api"
-    "MaskinportenSettings:OedEventsResource"     = "https://digdir.apps.altinn.no/digdir/oed-events/da-events/api/v1"
-    "MaskinportenSettings:OedEventsFregResource" = "https://digdir.apps.altinn.no/digdir/oed-events/freg-events/api/v1"
-    "MaskinportenSettings:Scope"                 = "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events altinn:dd:internal"
-    "OedSettings:DaProxyHostEndpointMatch"       = "domstol.no$|brreg.no$|pipedream.net$|${var.cluster_fqdn}$"
-    "OedSettings:OedEventsBaseUrl"               = "https://${var.cluster_fqdn}/digdir/oed-events/da-events/api/v1/"
-    "OedSettings:OedEventsFregBaseUrl"           = "https://${var.cluster_fqdn}/digdir/oed-events/freg-events/api/v1/"
-    "FUNCTIONS_WORKER_RUNTIME"                   = "dotnet-isolated"
-    "FUNCTIONS_EXTENSION_VERSION"                = "~4"
-    "WEBSITE_RUN_FROM_PACKAGE"                   = "1"
+    "MaskinportenSettings:ClientId"        = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=OedEventsConfig--MaskinportenSettings--ClientId)"
+    "MaskinportenSettings:EncodedJwk"      = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=OedEventsConfig--MaskinportenSettings--EncodedJwk)"
+    "MaskinportenSettings:Environment"     = "${var.environment}"
+    "MaskinportenSettings:DaResource"      = "https://${var.domstol_fqdn}/api"
+    "MaskinportenSettings:Scope"           = "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events altinn:dd:internal"
+    "OedSettings:DaProxyHostEndpointMatch" = "domstol.no$|brreg.no$|${var.cluster_fqdn}$"
+    "FUNCTIONS_WORKER_RUNTIME"             = "dotnet-isolated"
+    "FUNCTIONS_EXTENSION_VERSION"          = "~4"
+    "WEBSITE_RUN_FROM_PACKAGE"             = "1"
   }
   # Key rotation: storage_account_access_key below only reaches AzureWebJobsStorage. The app setting
   # WEBSITE_CONTENTAZUREFILECONNECTIONSTRING (the content file share) is not managed by Terraform and is not
