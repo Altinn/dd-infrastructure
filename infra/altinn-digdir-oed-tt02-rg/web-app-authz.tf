@@ -13,24 +13,14 @@ resource "azurerm_linux_web_app" "authz_linux" {
     //WEBSITE_DAAS_STORAGE_CONNECTIONSTRING                          = "DefaultEndpointsProtocol=https;AccountName=oedteson39ei;EndpointSuffix=core.windows.net"
     ASPNETCORE_ENVIRONMENT                                         = "Staging"
     APPINSIGHTS_INSTRUMENTATIONKEY                                 = azurerm_application_insights.authz_ai.instrumentation_key
-    APPINSIGHTS_PROFILERFEATURE_VERSION                            = "1.0.0"
-    APPINSIGHTS_SNAPSHOTFEATURE_VERSION                            = "1.0.0"
     APPLICATIONINSIGHTS_CONNECTION_STRING                          = azurerm_application_insights.authz_ai.connection_string
-    ApplicationInsightsAgent_EXTENSION_VERSION                     = "~2"
-    DiagnosticServices_EXTENSION_VERSION                           = "~3"
-    InstrumentationEngine_EXTENSION_VERSION                        = "disabled"
+    ApplicationInsightsAgent_EXTENSION_VERSION                     = "disabled"
     "GeneralSettings__MaskinportenAuxillaryOauth2WellKnownEndpoint" = "https://${var.maskinporten_fqdn}/.well-known/oauth-authorization-server/"
     "GeneralSettings__MaskinportenOauth2WellKnownEndpoint"          = "https://${var.platform_fqdn}/authentication/api/v1/openid/.well-known/openid-configuration/"
     "GeneralSettings__OedEventAuthQueryParameter"                   = "auth"
     "Secrets__OedEventAuthKey"                                      = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=Secrets--OedEventAuthKey)"
     "Secrets__PostgreSqlAdminConnectionString"                      = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=AuthzPg2--ConnectionString)"
     "Secrets__PostgreSqlUserConnectionString"                       = "@Microsoft.KeyVault(VaultName=${azurerm_key_vault.kv.name};SecretName=AuthzPg2--ConnectionString)"
-    SnapshotDebugger_EXTENSION_VERSION                             = "disabled"
-    XDT_MicrosoftApplicationInsights_BaseExtensions                = "disabled"
-    XDT_MicrosoftApplicationInsights_Java                          = "1"
-    XDT_MicrosoftApplicationInsights_Mode                          = "recommended"
-    XDT_MicrosoftApplicationInsights_NodeJS                        = "1"
-    XDT_MicrosoftApplicationInsights_PreemptSdk                    = "disabled"
   }
   tags = {
     "costcenter"                                     = "altinn3"
