@@ -114,3 +114,12 @@ variable "secret_rotation_version" {
   type        = number
   default     = 1
 }
+
+variable "authz_plan_sku" {
+  description = "SKU of the authz App Service plan, which the test app shares. Deployment slots need Standard (S1) or higher."
+  type        = string
+}
+variable "authz_staging_slot" {
+  description = "Whether the authz app has a staging slot to deploy to and swap. Needs authz_plan_sku Standard or higher."
+  type        = bool
+}

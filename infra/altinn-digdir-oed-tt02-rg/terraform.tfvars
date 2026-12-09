@@ -48,5 +48,10 @@ entraid_app_name_prefix       = "digdir-dd"
 entraid_app_description       = "Digital estate management application with Admin and Read roles"
 
 # SPA Authentication Configuration
-entraid_spa_redirect_uri_localhost   = "https://localhost:60475/redirect"
-entraid_spa_redirect_uri_production  = "https://dd-test-admin-app.azurewebsites.net/redirect"
+entraid_spa_redirect_uri_localhost  = "https://localhost:60475/redirect"
+entraid_spa_redirect_uri_production = "https://dd-test-admin-app.azurewebsites.net/redirect"
+
+# Temporarily S1 with a staging slot, to test deploy-to-slot and swap for oed-authz before prod.
+# Afterwards: first authz_staging_slot = false (the slot must be gone before scaling down), then authz_plan_sku = "B2".
+authz_plan_sku     = "S1"
+authz_staging_slot = true

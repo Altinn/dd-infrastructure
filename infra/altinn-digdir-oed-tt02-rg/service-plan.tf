@@ -16,7 +16,7 @@ resource "azurerm_service_plan" "authz_linux" {
   location            = var.alt_location
   resource_group_name = azurerm_resource_group.rg.name
   os_type             = "Linux"
-  sku_name            = "B2"
+  sku_name            = var.authz_plan_sku
   worker_count        = 1
   tags = {
     costcenter = "altinn3"
