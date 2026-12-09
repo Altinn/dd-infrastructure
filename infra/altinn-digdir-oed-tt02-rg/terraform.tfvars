@@ -53,5 +53,6 @@ entraid_spa_redirect_uri_production = "https://dd-test-admin-app.azurewebsites.n
 
 # Temporarily S1 with a staging slot, to test deploy-to-slot and swap for oed-authz before prod.
 # Afterwards: first authz_staging_slot = false (the slot must be gone before scaling down), then authz_plan_sku = "B2".
+# The test is done (Altinn/oed#1959): the slot is off; B2 follows in a separate apply.
 authz_plan_sku     = "S1"
-authz_staging_slot = true
+authz_staging_slot = false
