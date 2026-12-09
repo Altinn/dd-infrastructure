@@ -22,8 +22,10 @@ locals {
     XDT_MicrosoftApplicationInsights_Mode                           = "recommended"
     XDT_MicrosoftApplicationInsights_NodeJS                         = "1"
     XDT_MicrosoftApplicationInsights_PreemptSdk                     = "disabled"
-    # The swap warms the staging slot up on /health and stops unless it answers 200.
-    WEBSITE_SWAP_WARMUP_PING_PATH     = "/health"
+    # The swap warms the staging slot up on /health/details and stops unless it answers 200.
+    # Unlike /health (liveness only), /health/details runs the database check, so a version
+    # that cannot reach Postgres is never swapped in. health_check_path stays /health.
+    WEBSITE_SWAP_WARMUP_PING_PATH     = "/health/details"
     WEBSITE_SWAP_WARMUP_PING_STATUSES = "200"
   }
 }
