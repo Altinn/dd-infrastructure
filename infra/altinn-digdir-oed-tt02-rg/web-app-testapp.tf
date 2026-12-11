@@ -57,3 +57,35 @@ resource "azurerm_linux_web_app" "testapp-linux" {
     }
   }
 }
+
+# The oed-testdata-app workflow logs in as this identity (GitHub OIDC, no secret) to deploy, instead of a publish profile.
+resource "azurerm_user_assigned_identity" "testapp_deploy" {
+  name                = "oed-testapp-github-deploy"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  tags = {
+    costcenter = "altinn3"
+    solution   = "apps"
+  }
+}
+
+# The workflow's deploy job runs in the GitHub environment `test`, which puts it in the subject.
+resource "azurerm_federated_identity_credential" "testapp_deploy_github_test" {
+  name                      = "github-oed-testdata-app-test"
+  user_assigned_identity_id = azurerm_user_assigned_identity.testapp_deploy.id
+  issuer                    = "https://token.actions.githubusercontent.com"
+  audience                  = ["api://AzureADTokenExchange"]
+  subject                   = "repo:Altinn/oed-testdata-app:environment:test"
+}
+
+# Covers the test app, and nothing else.
+resource "azurerm_role_assignment" "testapp_deploy_website_contributor" {
+  scope                = azurerm_linux_web_app.testapp-linux.id
+  role_definition_name = "Website Contributor"
+  principal_id         = azurerm_user_assigned_identity.testapp_deploy.principal_id
+}
+
+output "testapp_deploy_client_id" {
+  description = "Set as the AZURE_CLIENT_ID variable of the Test environment in Altinn/oed-testdata-app."
+  value       = azurerm_user_assigned_identity.testapp_deploy.client_id
+}
