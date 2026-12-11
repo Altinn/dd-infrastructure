@@ -17,7 +17,9 @@ resource "azurerm_linux_web_app_slot" "authz_staging" {
     identity_ids = ["/subscriptions/7b6f8f15-3a3e-43a2-b6ac-8eb6c06ad103/resourceGroups/altinn-digdir-oed-tt02-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/oed-kv-principal"]
   }
 
-  ftp_publish_basic_authentication_enabled = false
+  # Basic auth off for FTP and SCM: the oed-authz workflow deploys over GitHub OIDC.
+  ftp_publish_basic_authentication_enabled       = false
+  webdeploy_publish_basic_authentication_enabled = false
 
   site_config {
     always_on                         = false
