@@ -88,3 +88,35 @@ resource "azurerm_key_vault_access_policy" "dd_admin_read_secrets" {
 #   secret_permissions      = ["Get", "List"]
 #   certificate_permissions = ["Get", "List"]
 # }
+
+# The oed-admin workflow logs in as this identity (GitHub OIDC, no secret) to deploy, instead of a publish profile.
+resource "azurerm_user_assigned_identity" "admin_deploy" {
+  name                = "oed-admin-github-deploy"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  tags = {
+    costcenter = "altinn3"
+    solution   = "apps"
+  }
+}
+
+# GitHub puts the environment name into the subject as the workflow writes it (lowercase).
+resource "azurerm_federated_identity_credential" "admin_deploy_github_production" {
+  name                      = "github-oed-admin-production"
+  user_assigned_identity_id = azurerm_user_assigned_identity.admin_deploy.id
+  issuer                    = "https://token.actions.githubusercontent.com"
+  audience                  = ["api://AzureADTokenExchange"]
+  subject                   = "repo:Altinn/oed-admin:environment:production"
+}
+
+# Covers the admin app, and nothing else.
+resource "azurerm_role_assignment" "admin_deploy_website_contributor" {
+  scope                = azurerm_linux_web_app.admin_app.id
+  role_definition_name = "Website Contributor"
+  principal_id         = azurerm_user_assigned_identity.admin_deploy.principal_id
+}
+
+output "admin_deploy_client_id" {
+  description = "Set as the AZURE_CLIENT_ID variable of the Production environment in Altinn/oed-admin."
+  value       = azurerm_user_assigned_identity.admin_deploy.client_id
+}
