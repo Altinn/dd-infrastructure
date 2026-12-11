@@ -12,7 +12,7 @@ resource "azurerm_windows_function_app" "feedpoller" {
     "MaskinportenSettings:Environment"     = "${var.environment}"
     "MaskinportenSettings:Scope"           = "domstol:forvaltningssaker:doedsfall.read altinn:serviceowner/events altinn:dd:internalevents"
     "MaskinportenSettings:DaResource"      = "https://${var.domstol_fqdn}/api"
-    "OedSettings:DaProxyHostEndpointMatch" = "domstol.no$|brreg.no$|${var.cluster_fqdn}$"
+    "OedSettings:DaProxyHostEndpointMatch" = "^(api\\.domstol\\.no|hendelsesliste\\.test\\.domstol\\.no)$"
     "FUNCTIONS_WORKER_RUNTIME"             = "dotnet-isolated"
     "FUNCTIONS_EXTENSION_VERSION"          = "~4"
     "WEBSITE_RUN_FROM_PACKAGE"             = "1"
